@@ -1,16 +1,21 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const fs = require('node:fs');
+const fsPromises = require('node:fs/promises');
 const path = require('node:path');
 const express = require('express');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
 const helmet = require('helmet');
+const multer = require('multer');
 const mysql = require('mysql2/promise');
 
 const app = express();
 const root = __dirname;
 const port = Number(process.env.PORT || 8080);
+const careerUploadDirectory = path.resolve(process.env.CAREER_UPLOAD_DIR || path.join(root, 'private_uploads', 'careers'));
+fs.mkdirSync(careerUploadDirectory, { recursive: true, mode: 0o700 });
 const sessionSecret = process.env.SESSION_SECRET || crypto.randomBytes(48).toString('hex');
 const pool = mysql.createPool({
   host: process.env.DB_HOST || '127.0.0.1',
@@ -28,7 +33,32 @@ const categories = ['seeds', 'fertilizers', 'pesticides', 'vet', 'feed', 'equipm
 const orderStatuses = ['pending', 'confirmed', 'processing', 'ready', 'out_for_delivery', 'delivered', 'cancelled', 'refunded'];
 const paymentStatuses = ['pending', 'paid', 'failed', 'refunded'];
 const enquiryStatuses = ['new', 'in_progress', 'resolved', 'closed'];
+const careerApplicationStatuses = ['new', 'reviewing', 'shortlisted', 'interviewed', 'accepted', 'declined'];
 const loginAttempts = new Map();
+const careerSubmissionAttempts = new Map();
+
+const careerFileTypes = {
+  '.pdf': 'application/pdf',
+  '.doc': 'application/msword',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+};
+const careerUpload = multer({
+  storage: multer.diskStorage({
+    destination: careerUploadDirectory,
+    filename: (req, file, callback) => {
+      const extension = path.extname(file.originalname).toLowerCase();
+      callback(null, `${crypto.randomUUID()}${extension}`);
+    }
+  }),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, callback) => {
+    const extension = path.extname(file.originalname).toLowerCase();
+    if (careerFileTypes[extension] !== file.mimetype) {
+      return callback(new Error('Upload a PDF, DOC, or DOCX file.'));
+    }
+    callback(null, true);
+  }
+}).single('resume');
 
 app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -92,6 +122,51 @@ function limitLoginAttempts(req, res, next) {
   next();
 }
 
+function limitCareerApplications(req, res, next) {
+  const key = req.ip;
+  const now = Date.now();
+  const attempt = careerSubmissionAttempts.get(key);
+  if (attempt && now - attempt.startedAt < 60 * 60 * 1000 && attempt.count >= 3) {
+    return careerApplicationRedirect(res, '', 'rate-limited');
+  }
+  if (!attempt || now - attempt.startedAt >= 60 * 60 * 1000) {
+    careerSubmissionAttempts.set(key, { startedAt: now, count: 0 });
+  }
+  careerSubmissionAttempts.get(key).count += 1;
+  next();
+}
+
+function careerApplicationRedirect(res, applicationType, status) {
+  const pages = {
+    job: 'job-application.html',
+    internship: 'internship-application.html',
+    attachment: 'attachment-application.html'
+  };
+  const page = pages[applicationType] || 'careers.html';
+  const section = page === 'careers.html' ? '#opportunity-types' : '#application-form';
+  return res.redirect(`/${page}?career=${status}${section}`);
+}
+
+async function hasExpectedFileSignature(file) {
+  const handle = await fsPromises.open(file.path, 'r');
+  try {
+    const header = Buffer.alloc(8);
+    const { bytesRead } = await handle.read(header, 0, header.length, 0);
+    if (file.mimetype === 'application/pdf') return bytesRead >= 5 && header.subarray(0, 5).toString() === '%PDF-';
+    if (file.mimetype === 'application/msword') return header.subarray(0, 8).equals(Buffer.from('D0CF11E0A1B11AE1', 'hex'));
+    if (file.mimetype === careerFileTypes['.docx']) return bytesRead >= 4 && header.subarray(0, 4).equals(Buffer.from('504B0304', 'hex'));
+    return false;
+  } finally {
+    await handle.close();
+  }
+}
+
+function safeOriginalFilename(filename) {
+  return path.basename(String(filename).replace(/\\/g, '/'))
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .slice(0, 255);
+}
+
 function page(title, content, user = null) {
   const nav = user ? `
     <div class="admin-shell">
@@ -104,6 +179,7 @@ function page(title, content, user = null) {
           <a href="/admin/customers">Customers</a>
           <a href="/admin/inventory">Inventory</a>
           <a href="/admin/enquiries">Enquiries</a>
+          <a href="/admin/career-applications">Career applications</a>
           <a href="/">View store</a>
           <form method="post" action="/admin/logout">${csrfFieldFromSession(user.csrfToken)}<button class="nav-button">Sign out</button></form>
         </nav>
@@ -214,6 +290,126 @@ app.post('/admin/logout', requireLogin, checkCsrf, (req, res, next) => {
   });
 });
 
+app.post('/api/career-applications', limitCareerApplications, (req, res, next) => {
+  careerUpload(req, res, error => {
+    if (!error) return next();
+    if (error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE') {
+      return careerApplicationRedirect(res, req.body && req.body.application_type, 'file-too-large');
+    }
+    if (error instanceof multer.MulterError || error.message === 'Upload a PDF, DOC, or DOCX file.') {
+      return careerApplicationRedirect(res, req.body && req.body.application_type, 'invalid-file');
+    }
+    next(error);
+  });
+}, asyncRoute(async (req, res) => {
+  const uploadedFile = req.file;
+  const cleanupUpload = async () => {
+    if (!uploadedFile) return;
+    try {
+      await fsPromises.unlink(uploadedFile.path);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  };
+
+  const applicationType = String(req.body.application_type || '');
+  if (String(req.body.company_website || '').trim()) {
+    await cleanupUpload();
+    return careerApplicationRedirect(res, applicationType, 'submitted');
+  }
+
+  const fullName = String(req.body.full_name || '').trim();
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const phone = String(req.body.phone || '').trim();
+  const roleInterest = String(req.body.role_interest || '').trim();
+  const institution = String(req.body.institution || '').trim();
+  const coverLetter = String(req.body.cover_letter || '').trim();
+  const validTypes = ['job', 'internship', 'attachment'];
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (!uploadedFile || !validTypes.includes(applicationType) ||
+      fullName.length < 2 || fullName.length > 150 ||
+      !validEmail || email.length > 190 ||
+      phone.length < 7 || phone.length > 30 ||
+      roleInterest.length < 2 || roleInterest.length > 150 ||
+      (applicationType !== 'job' && institution.length < 2) ||
+      institution.length > 180 || coverLetter.length > 4000 ||
+      req.body.consent !== 'yes') {
+    await cleanupUpload();
+    return careerApplicationRedirect(res, applicationType, 'invalid');
+  }
+
+  if (!(await hasExpectedFileSignature(uploadedFile))) {
+    await cleanupUpload();
+    return careerApplicationRedirect(res, applicationType, 'invalid-file');
+  }
+
+  const originalFilename = safeOriginalFilename(uploadedFile.originalname);
+  try {
+    await pool.execute(
+      `INSERT INTO career_applications
+        (application_type,full_name,email,phone,role_interest,institution,cover_letter,
+         resume_storage_name,resume_original_name,resume_mime_type,resume_size_bytes)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+      [
+        applicationType, fullName, email, phone, roleInterest, institution || null,
+        coverLetter || null, uploadedFile.filename, originalFilename,
+        uploadedFile.mimetype, uploadedFile.size
+      ]
+    );
+  } catch (error) {
+    await cleanupUpload();
+    throw error;
+  }
+
+  careerApplicationRedirect(res, applicationType, 'submitted');
+}));
+
+app.get('/admin/career-applications', requireLogin, asyncRoute(async (req, res) => {
+  const [applications] = await pool.query('SELECT * FROM career_applications ORDER BY created_at DESC LIMIT 300');
+  const rows = applications.map(application => `<tr>
+    <td><strong>${escapeHtml(application.full_name)}</strong><br>${escapeHtml(application.email)}<br>${escapeHtml(application.phone)}</td>
+    <td>${escapeHtml(application.application_type)}</td>
+    <td>${escapeHtml(application.role_interest)}${application.institution ? `<br><small>${escapeHtml(application.institution)}</small>` : ''}</td>
+    <td>${escapeHtml(application.cover_letter || '')}</td>
+    <td><span class="badge ${escapeHtml(application.status)}">${escapeHtml(application.status)}</span></td>
+    <td><a class="btn secondary" href="/admin/career-applications/${Number(application.id)}/resume">Download ${escapeHtml(application.resume_original_name)}</a></td>
+    <td><form method="post" action="/admin/career-applications/update">${csrfField(req)}
+      <input type="hidden" name="id" value="${Number(application.id)}">
+      <select name="status">${careerApplicationStatuses.map(status => `<option value="${status}" ${application.status === status ? 'selected' : ''}>${status.replaceAll('_', ' ')}</option>`).join('')}</select>
+      <button class="btn" type="submit">Update</button>
+    </form></td>
+  </tr>`).join('');
+  const content = `<section class="panel"><h3>Job, internship & attachment applications</h3>
+    <table><thead><tr><th>Applicant</th><th>Type</th><th>Interest</th><th>Introduction</th><th>Status</th><th>Attachment</th><th>Review</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="7">No career applications received.</td></tr>'}</tbody></table></section>`;
+  res.send(page('Career applications', content, adminUser(req)));
+}));
+
+app.post('/admin/career-applications/update', requireLogin, checkCsrf, asyncRoute(async (req, res) => {
+  const id = Number.parseInt(req.body.id, 10);
+  if (!Number.isInteger(id) || id < 1) return res.status(400).send('Invalid application id.');
+  const status = validChoice(req.body.status, careerApplicationStatuses, 'new');
+  await pool.execute('UPDATE career_applications SET status=? WHERE id=?', [status, id]);
+  res.redirect('/admin/career-applications');
+}));
+
+app.get('/admin/career-applications/:id/resume', requireLogin, asyncRoute(async (req, res, next) => {
+  const id = Number.parseInt(req.params.id, 10);
+  if (!Number.isInteger(id) || id < 1) return res.status(400).send('Invalid application id.');
+  const [rows] = await pool.execute('SELECT resume_storage_name,resume_original_name FROM career_applications WHERE id=? LIMIT 1', [id]);
+  const application = rows[0];
+  if (!application || !/^[0-9a-f-]{36}\.(pdf|doc|docx)$/i.test(application.resume_storage_name)) {
+    return res.status(404).send('Application attachment not found.');
+  }
+  const filePath = path.join(careerUploadDirectory, application.resume_storage_name);
+  res.download(filePath, application.resume_original_name, error => {
+    if (!error || res.headersSent) return;
+    if (error.code === 'ENOENT') return res.status(404).send('Stored application attachment is missing.');
+    next(error);
+  });
+}));
+
 app.get('/admin/dashboard', requireLogin, asyncRoute(async (req, res) => {
   const [[orderMetrics]] = await pool.query(`SELECT COUNT(*) AS total_orders,
     SUM(payment_status='paid' AND DATE(created_at)=CURRENT_DATE) AS paid_orders_today,
@@ -221,6 +417,7 @@ app.get('/admin/dashboard', requireLogin, asyncRoute(async (req, res) => {
     SUM(status='pending') AS pending_orders FROM orders`);
   const [[{ low_stock }]] = await pool.query('SELECT COUNT(*) AS low_stock FROM products WHERE is_active=1 AND stock_quantity<=low_stock_threshold');
   const [[{ new_enquiries }]] = await pool.query("SELECT COUNT(*) AS new_enquiries FROM enquiries WHERE status='new'");
+  const [[{ new_career_applications }]] = await pool.query("SELECT COUNT(*) AS new_career_applications FROM career_applications WHERE status='new'");
   const [orders] = await pool.query('SELECT order_number,customer_name,total_amount,status,created_at FROM orders ORDER BY created_at DESC LIMIT 8');
   const [products] = await pool.query('SELECT name,sku,stock_quantity,low_stock_threshold FROM products WHERE is_active=1 AND stock_quantity<=low_stock_threshold ORDER BY stock_quantity LIMIT 8');
   const metric = (label, value) => `<article class="metric-card"><span class="muted">${label}</span><strong>${value}</strong></article>`;
@@ -233,6 +430,7 @@ app.get('/admin/dashboard', requireLogin, asyncRoute(async (req, res) => {
       ${metric('Pending orders', Number(orderMetrics.pending_orders || 0))}
       ${metric('Low-stock products', Number(low_stock))}
       ${metric('New enquiries', Number(new_enquiries))}
+      ${metric('New career applications', Number(new_career_applications))}
     </div>
     <div class="grid-2">
       <section class="panel"><h3>Recent orders</h3><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>${orderRows || '<tr><td colspan="4">No orders recorded yet.</td></tr>'}</tbody></table></section>
@@ -364,7 +562,7 @@ app.get('/admin/inventory', requireLogin, asyncRoute(async (req, res) => {
 }));
 
 app.use((req, res, next) => {
-  if (/^\/(?:admin|database|node_modules)(?:\/|$)/.test(req.path) || /^\/(?:server\.js|package(?:-lock)?\.json|README\.md|\.gitignore)$/i.test(req.path)) {
+  if (/^\/(?:admin|database|node_modules|private_uploads)(?:\/|$)/.test(req.path) || /^\/(?:server\.js|package(?:-lock)?\.json|README\.md|\.gitignore)$/i.test(req.path)) {
     return res.status(404).send('Not found.');
   }
   next();

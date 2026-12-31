@@ -18,6 +18,8 @@ mysql -u root -p tulin_agrovet < database/seed.sql
 
 In XAMPP, you can import `database/schema.sql` and `database/seed.sql` separately using phpMyAdmin.
 
+If the database already exists, also run `database/migrations/001_career_applications.sql` to add the careers application table.
+
 ## Configure and run
 
 From the project directory:
@@ -45,7 +47,12 @@ Do not commit real passwords or session secrets. `DB_PASSWORD` may be empty only
 - Customers: order count and lifetime value
 - Inventory: current levels and low-stock warnings
 - Enquiries: status and follow-up notes
+- Career applications: review job, internship, and attachment applications and download CVs securely
+
+The public careers menu links to separate `job-application.html`, `internship-application.html`, and `attachment-application.html` pages. Student placement documents should be combined into one upload.
+
+Career CV uploads are limited to PDF/DOC/DOCX and 5 MB, stored outside the public web paths in `private_uploads/careers`, and excluded from Git. Back up this folder securely and limit access to authorized administrators.
 
 ## Database tables
 
-`admin_users`, `categories`, `products`, `inventory_movements`, `customers`, `delivery_options`, `coupons`, `orders`, `order_items`, `payments`, and `enquiries`.
+`admin_users`, `categories`, `products`, `inventory_movements`, `customers`, `delivery_options`, `coupons`, `orders`, `order_items`, `payments`, `enquiries`, and `career_applications`.

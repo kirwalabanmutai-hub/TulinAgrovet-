@@ -644,6 +644,19 @@ function initProductDetail() {
 /* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
+  const careerFeedback = document.getElementById('career-form-feedback');
+  const careerStatus = new URLSearchParams(window.location.search).get('career');
+  const careerMessages = {
+    submitted: ['Application received. Thank you for your interest in Tulin Agrovet.', 'success'],
+    invalid: ['Please check the required details, consent, and attached file, then submit again.', 'error'],
+    'invalid-file': ['Attach a valid PDF, DOC, or DOCX file.', 'error'],
+    'file-too-large': ['Your attachment is larger than 5 MB. Please choose a smaller file.', 'error'],
+    'rate-limited': ['Too many application attempts. Please try again later.', 'error']
+  };
+  if (careerFeedback && careerMessages[careerStatus]) {
+    careerFeedback.textContent = careerMessages[careerStatus][0];
+    careerFeedback.classList.add(careerMessages[careerStatus][1]);
+  }
   initProductImages();
   initSlider();
   initStickyHeader();

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Tulin Agrovet | Seeds, Fertilizers & Farm Inputs</title>
+  <meta name="description" content="Browse our full range of agricultural products: seeds, fertilizers, pesticides, veterinary drugs, farm equipment and animal feed.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="tel:+254714443999"><i class="fas fa-phone-alt"></i> +254 714 443 999</a>
+      <a href="mailto:info@tulinagrovet.co.ke"><i class="fas fa-envelope"></i> info@tulinagrovet.co.ke</a>
+      <a href="#"><i class="fas fa-clock"></i> Mon–Sat: 7:30 AM – 6:00 PM</a>
+    </div>
+    <div class="top-bar-right">
+      <span>Follow us:</span>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/254714443999"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Site Header -->
+<div class="site-header">
+<!-- Main Header -->
+<header class="main-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+        <div class="logo-text">
+          <span class="name">Tulin Agrovet</span>
+          <span class="tagline">Your Trusted Agricultural Partner</span>
+        </div>
+      </a>
+      <div class="header-search">
+        <form class="search-form" onsubmit="return false;">
+          <input type="text" placeholder="Search products, seeds, fertilizers...">
+          <select>
+            <option>All Categories</option>
+            <option>Seeds</option>
+            <option>Fertilizers</option>
+            <option>Pesticides</option>
+            <option>Vet Drugs</option>
+            <option>Equipment</option>
+            <option>Animal Feed</option>
+          </select>
+          <button type="button"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+      <div class="header-actions">
+        <a href="tel:+254714443999" class="header-action-btn">
+          <i class="fas fa-phone-alt"></i><span>Call Us</span>
+        </a>
+        <a href="cart.html" class="header-action-btn">
+          <i class="fas fa-shopping-cart"></i><span>Cart</span>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+      <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+        <li class="nav-item">
+          <a href="shop.html" class="nav-link active"><i class="fas fa-store"></i> Shop <i class="fas fa-chevron-down" style="font-size:0.65rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="shop.html?cat=seeds"><i class="fas fa-leaf"></i> Seeds</a></li>
+            <li><a href="shop.html?cat=fertilizers"><i class="fas fa-flask"></i> Fertilizers</a></li>
+            <li><a href="shop.html?cat=pesticides"><i class="fas fa-bug"></i> Pesticides & Herbicides</a></li>
+            <li><a href="shop.html?cat=vet"><i class="fas fa-syringe"></i> Veterinary Drugs</a></li>
+            <li><a href="shop.html?cat=equipment"><i class="fas fa-tools"></i> Farm Equipment</a></li>
+            <li><a href="shop.html?cat=feed"><i class="fas fa-drumstick-bite"></i> Animal Feed</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+        <li class="nav-item"><a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+      </ul>
+      <div class="nav-hotline">
+        <i class="fas fa-headset"></i>
+        <span>Hotline: <strong>+254 714 443 999</strong></span>
+      </div>
+    </div>
+  </div>
+</nav>
+</div><!-- /.site-header -->
+
+<!-- Page Banner -->
+<div class="page-banner">
+  <div class="container">
+    <h1><i class="fas fa-store"></i> Our Products</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="separator"><i class="fas fa-chevron-right"></i></span>
+      <span class="current">Shop</span>
+    </div>
+  </div>
+</div>
+
+<!-- Shop Section -->
+<section class="shop-section">
+  <div class="container">
+    <div class="shop-layout">
+
+      <!-- Sidebar -->
+      <aside class="shop-sidebar">
+        <div class="sidebar-widget">
+          <h3><i class="fas fa-list"></i> Categories</h3>
+          <div class="category-filter-list">
+            <div class="category-filter-item active" data-category="all">
+              <span><i class="fas fa-th"></i> All Products</span>
+              <span class="count">56</span>
+            </div>
+            <div class="category-filter-item" data-category="Seeds">
+              <span><i class="fas fa-seedling"></i> Seeds</span>
+              <span class="count">12</span>
+            </div>
+            <div class="category-filter-item" data-category="Fertilizers">
+              <span><i class="fas fa-flask"></i> Fertilizers</span>
+              <span class="count">8</span>
+            </div>
+            <div class="category-filter-item" data-category="Pesticides">
+              <span><i class="fas fa-bug"></i> Pesticides</span>
+              <span class="count">14</span>
+            </div>
+            <div class="category-filter-item" data-category="Vet Drugs">
+              <span><i class="fas fa-syringe"></i> Vet Drugs</span>
+              <span class="count">10</span>
+            </div>
+            <div class="category-filter-item" data-category="Equipment">
+              <span><i class="fas fa-tools"></i> Equipment</span>
+              <span class="count">7</span>
+            </div>
+            <div class="category-filter-item" data-category="Animal Feed">
+              <span><i class="fas fa-drumstick-bite"></i> Animal Feed</span>
+              <span class="count">5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3><i class="fas fa-money-bill-wave"></i> Price Range (KES)</h3>
+          <div class="price-range-inputs">
+            <input type="number" id="min-price" placeholder="Min" value="0">
+            <input type="number" id="max-price" placeholder="Max" value="10000">
+          </div>
+          <button class="filter-btn" onclick="applyPriceFilter()"><i class="fas fa-filter"></i> Apply Filter</button>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3><i class="fas fa-star"></i> Top Rated Products</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+            <a href="product-detail.html?id=1" style="display:flex;gap:10px;align-items:center;font-size:0.82rem;">
+              <img src="https://placehold.co/55x55/0D2461/white?text=Seeds" style="border-radius:6px;width:55px;height:55px;object-fit:cover;" alt="">
+              <div>
+                <div style="font-weight:600;color:var(--text-dark)">DH04 Hybrid Maize Seeds</div>
+                <div style="color:var(--secondary);font-size:0.7rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <div style="color:var(--primary);font-weight:700;">KES 680</div>
+              </div>
+            </a>
+            <a href="product-detail.html?id=5" style="display:flex;gap:10px;align-items:center;font-size:0.82rem;">
+              <img src="https://placehold.co/55x55/1A3B7D/white?text=Tomato" style="border-radius:6px;width:55px;height:55px;object-fit:cover;" alt="">
+              <div>
+                <div style="font-weight:600;color:var(--text-dark)">Rio Grande Tomato Seeds</div>
+                <div style="color:var(--secondary);font-size:0.7rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <div style="color:var(--primary);font-weight:700;">KES 850</div>
+              </div>
+            </a>
+            <a href="product-detail.html?id=3" style="display:flex;gap:10px;align-items:center;font-size:0.82rem;">
+              <img src="https://placehold.co/55x55/071440/white?text=Roundup" style="border-radius:6px;width:55px;height:55px;object-fit:cover;" alt="">
+              <div>
+                <div style="font-weight:600;color:var(--text-dark)">Roundup Herbicide 1L</div>
+                <div style="color:var(--secondary);font-size:0.7rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <div style="color:var(--primary);font-weight:700;">KES 1,200</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3><i class="fas fa-tag"></i> Special Offer</h3>
+          <div style="background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius);padding:16px;color:white;text-align:center;">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--secondary);">10% OFF</div>
+            <div style="font-size:0.8rem;margin:6px 0 12px;">Use coupon code</div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:8px;font-weight:700;letter-spacing:2px;font-size:1rem;">TULIN10</div>
+            <div style="font-size:0.72rem;margin-top:10px;opacity:0.85;">Valid on orders above KES 2,000</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Products Area -->
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <div class="toolbar-left">Showing <strong>18</strong> products</div>
+          <div class="toolbar-right">
+            <select class="sort-select">
+              <option value="default">Default Sorting</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name-az">Name: A to Z</option>
+              <option value="name-za">Name: Z to A</option>
+            </select>
+            <div class="view-toggle">
+              <div class="view-btn active" title="Grid View"><i class="fas fa-th"></i></div>
+              <div class="view-btn" title="List View"><i class="fas fa-list"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-products-grid">
+
+          <!-- Seeds -->
+          <div class="product-card" data-category="Seeds" data-price="680" data-name="DH04 Hybrid Maize Seeds 2kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/0D2461/white?text=DH04+Maize+2kg" alt="DH04 Hybrid Maize Seeds">
+              <div class="product-badges"><span class="badge badge-hot">Best Seller</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=1" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Seeds</div>
+              <div class="product-name"><a href="product-detail.html?id=1">DH04 Hybrid Maize Seeds 2kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span><span class="rating-count">(128)</span></div>
+              <div class="product-price"><span class="price-current">KES 680</span><span class="price-old">KES 750</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p1','DH04 Hybrid Maize Seeds 2kg',680,'Seeds','https://placehold.co/360x200/0D2461/white?text=DH04+Maize+2kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Seeds" data-price="580" data-name="H614D Hybrid Maize Seeds 2kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/1A3B7D/white?text=H614D+Maize+2kg" alt="H614D Hybrid Maize Seeds">
+              <div class="product-badges"><span class="badge badge-new">New</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=9" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Seeds</div>
+              <div class="product-name"><a href="product-detail.html?id=9">H614D Hybrid Maize Seeds 2kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(89)</span></div>
+              <div class="product-price"><span class="price-current">KES 580</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p9','H614D Hybrid Maize Seeds 2kg',580,'Seeds','https://placehold.co/360x200/1A3B7D/white?text=H614D+Maize+2kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Seeds" data-price="850" data-name="Rio Grande Tomato Seeds 10g">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/0D2461/white?text=Tomato+Seeds+10g" alt="Rio Grande Tomato Seeds">
+              <div class="product-badges"><span class="badge badge-hot">Popular</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=5" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Seeds</div>
+              <div class="product-name"><a href="product-detail.html?id=5">Rio Grande Tomato Seeds 10g</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span><span class="rating-count">(103)</span></div>
+              <div class="product-price"><span class="price-current">KES 850</span><span class="price-old">KES 950</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p5','Rio Grande Tomato Seeds 10g',850,'Seeds','https://placehold.co/360x200/0D2461/white?text=Tomato+Seeds+10g')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <!-- Fertilizers -->
+          <div class="product-card" data-category="Fertilizers" data-price="3800" data-name="DAP Fertilizer 50kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/1A3B7D/white?text=DAP+50kg" alt="DAP Fertilizer">
+              <div class="product-actions">
+                <a href="product-detail.html?id=2" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Fertilizers</div>
+              <div class="product-name"><a href="product-detail.html?id=2">DAP Fertilizer 50kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(94)</span></div>
+              <div class="product-price"><span class="price-current">KES 3,800</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p2','DAP Fertilizer 50kg',3800,'Fertilizers','https://placehold.co/360x200/1A3B7D/white?text=DAP+50kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Fertilizers" data-price="2500" data-name="CAN Fertilizer 50kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/071440/white?text=CAN+50kg" alt="CAN Fertilizer">
+              <div class="product-badges"><span class="badge badge-sale">-12%</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=7" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Fertilizers</div>
+              <div class="product-name"><a href="product-detail.html?id=7">CAN Fertilizer 50kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span><span class="rating-count">(82)</span></div>
+              <div class="product-price"><span class="price-current">KES 2,500</span><span class="price-old">KES 2,850</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p7','CAN Fertilizer 50kg',2500,'Fertilizers','https://placehold.co/360x200/071440/white?text=CAN+50kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Fertilizers" data-price="3200" data-name="NPK 17-17-17 Fertilizer 50kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/2E86C1/white?text=NPK+17-17-17+50kg" alt="NPK Fertilizer">
+              <div class="product-actions">
+                <a href="product-detail.html?id=10" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Fertilizers</div>
+              <div class="product-name"><a href="product-detail.html?id=10">NPK 17-17-17 Fertilizer 50kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(67)</span></div>
+              <div class="product-price"><span class="price-current">KES 3,200</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p10','NPK 17-17-17 Fertilizer 50kg',3200,'Fertilizers','https://placehold.co/360x200/2E86C1/white?text=NPK+17-17-17+50kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <!-- Pesticides -->
+          <div class="product-card" data-category="Pesticides" data-price="1200" data-name="Roundup Herbicide 1L">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/071440/white?text=Roundup+1L" alt="Roundup Herbicide">
+              <div class="product-badges"><span class="badge badge-sale">Sale</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=3" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Pesticides</div>
+              <div class="product-name"><a href="product-detail.html?id=3">Roundup Herbicide 1L</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span><span class="rating-count">(76)</span></div>
+              <div class="product-price"><span class="price-current">KES 1,200</span><span class="price-old">KES 1,450</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p3','Roundup Herbicide 1L',1200,'Pesticides','https://placehold.co/360x200/071440/white?text=Roundup+1L')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Pesticides" data-price="650" data-name="Confidor Insecticide 100ml">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/0D2461/white?text=Confidor+100ml" alt="Confidor Insecticide">
+              <div class="product-actions">
+                <a href="product-detail.html?id=11" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Pesticides</div>
+              <div class="product-name"><a href="product-detail.html?id=11">Confidor Insecticide 100ml</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(44)</span></div>
+              <div class="product-price"><span class="price-current">KES 650</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p11','Confidor Insecticide 100ml',650,'Pesticides','https://placehold.co/360x200/0D2461/white?text=Confidor+100ml')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Pesticides" data-price="850" data-name="Ridomil Gold 100g">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/1A3B7D/white?text=Ridomil+Gold+100g" alt="Ridomil Gold">
+              <div class="product-badges"><span class="badge badge-new">Popular</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=12" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Pesticides</div>
+              <div class="product-name"><a href="product-detail.html?id=12">Ridomil Gold Fungicide 100g</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span><span class="rating-count">(58)</span></div>
+              <div class="product-price"><span class="price-current">KES 850</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p12','Ridomil Gold Fungicide 100g',850,'Pesticides','https://placehold.co/360x200/1A3B7D/white?text=Ridomil+Gold+100g')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <!-- Vet Drugs -->
+          <div class="product-card" data-category="Vet Drugs" data-price="450" data-name="Oxytetracycline 100ml">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/2E86C1/white?text=Oxytetracycline+100ml" alt="Oxytetracycline">
+              <div class="product-actions">
+                <a href="product-detail.html?id=4" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Veterinary Drugs</div>
+              <div class="product-name"><a href="product-detail.html?id=4">Oxytetracycline Injection 100ml</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(55)</span></div>
+              <div class="product-price"><span class="price-current">KES 450</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p4','Oxytetracycline Injection 100ml',450,'Vet Drugs','https://placehold.co/360x200/2E86C1/white?text=Oxytetracycline+100ml')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Vet Drugs" data-price="520" data-name="Ivermectin Injection 50ml">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/0D2461/white?text=Ivermectin+50ml" alt="Ivermectin">
+              <div class="product-actions">
+                <a href="product-detail.html?id=13" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Veterinary Drugs</div>
+              <div class="product-name"><a href="product-detail.html?id=13">Ivermectin Injection 50ml</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span><span class="rating-count">(39)</span></div>
+              <div class="product-price"><span class="price-current">KES 520</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p13','Ivermectin Injection 50ml',520,'Vet Drugs','https://placehold.co/360x200/0D2461/white?text=Ivermectin+50ml')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <!-- Equipment & Feed -->
+          <div class="product-card" data-category="Equipment" data-price="2800" data-name="15L Knapsack Sprayer">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/1A3B7D/white?text=Knapsack+Sprayer+15L" alt="Knapsack Sprayer">
+              <div class="product-actions">
+                <a href="product-detail.html?id=6" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Equipment</div>
+              <div class="product-name"><a href="product-detail.html?id=6">15L Knapsack Sprayer</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(47)</span></div>
+              <div class="product-price"><span class="price-current">KES 2,800</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p6','15L Knapsack Sprayer',2800,'Equipment','https://placehold.co/360x200/1A3B7D/white?text=Knapsack+Sprayer+15L')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Animal Feed" data-price="3200" data-name="Broiler Starter Mash 70kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/2E86C1/white?text=Broiler+Starter+70kg" alt="Broiler Starter Mash">
+              <div class="product-badges"><span class="badge badge-new">In Stock</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=8" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Animal Feed</div>
+              <div class="product-name"><a href="product-detail.html?id=8">Broiler Starter Mash 70kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(61)</span></div>
+              <div class="product-price"><span class="price-current">KES 3,200</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p8','Broiler Starter Mash 70kg',3200,'Animal Feed','https://placehold.co/360x200/2E86C1/white?text=Broiler+Starter+70kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Animal Feed" data-price="2900" data-name="Layer Mash 70kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/071440/white?text=Layer+Mash+70kg" alt="Layer Mash">
+              <div class="product-actions">
+                <a href="product-detail.html?id=14" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Animal Feed</div>
+              <div class="product-name"><a href="product-detail.html?id=14">Layer Mash 70kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span><span class="rating-count">(43)</span></div>
+              <div class="product-price"><span class="price-current">KES 2,900</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p14','Layer Mash 70kg',2900,'Animal Feed','https://placehold.co/360x200/071440/white?text=Layer+Mash+70kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Seeds" data-price="450" data-name="Red Creole Onion Seeds 100g">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/0D2461/white?text=Onion+Seeds+100g" alt="Onion Seeds">
+              <div class="product-actions">
+                <a href="product-detail.html?id=15" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Seeds</div>
+              <div class="product-name"><a href="product-detail.html?id=15">Red Creole Onion Seeds 100g</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(37)</span></div>
+              <div class="product-price"><span class="price-current">KES 450</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p15','Red Creole Onion Seeds 100g',450,'Seeds','https://placehold.co/360x200/0D2461/white?text=Onion+Seeds+100g')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Equipment" data-price="1200" data-name="8L Hand Sprayer">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/1A3B7D/white?text=8L+Hand+Sprayer" alt="Hand Sprayer">
+              <div class="product-actions">
+                <a href="product-detail.html?id=16" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Equipment</div>
+              <div class="product-name"><a href="product-detail.html?id=16">8L Hand Sprayer</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(29)</span></div>
+              <div class="product-price"><span class="price-current">KES 1,200</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p16','8L Hand Sprayer',1200,'Equipment','https://placehold.co/360x200/1A3B7D/white?text=8L+Hand+Sprayer')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Vet Drugs" data-price="380" data-name="Multivitamin Injection 50ml">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/2E86C1/white?text=Multivitamin+50ml" alt="Multivitamin">
+              <div class="product-actions">
+                <a href="product-detail.html?id=17" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Veterinary Drugs</div>
+              <div class="product-name"><a href="product-detail.html?id=17">Multivitamin Injection 50ml</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span><span class="rating-count">(31)</span></div>
+              <div class="product-price"><span class="price-current">KES 380</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p17','Multivitamin Injection 50ml',380,'Vet Drugs','https://placehold.co/360x200/2E86C1/white?text=Multivitamin+50ml')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" data-category="Fertilizers" data-price="3500" data-name="Mavuno Planting Fertilizer 50kg">
+            <div class="product-img-wrap">
+              <img src="https://placehold.co/360x200/0D2461/white?text=Mavuno+50kg" alt="Mavuno Fertilizer">
+              <div class="product-badges"><span class="badge badge-hot">Best Seller</span></div>
+              <div class="product-actions">
+                <a href="product-detail.html?id=18" class="action-btn"><i class="fas fa-eye"></i></a>
+                <span class="action-btn"><i class="fas fa-heart"></i></span>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-category">Fertilizers</div>
+              <div class="product-name"><a href="product-detail.html?id=18">Mavuno Planting Fertilizer 50kg</a></div>
+              <div class="product-rating"><span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span><span class="rating-count">(71)</span></div>
+              <div class="product-price"><span class="price-current">KES 3,500</span></div>
+              <button class="add-to-cart-btn" onclick="addToCart('p18','Mavuno Planting Fertilizer 50kg',3500,'Fertilizers','https://placehold.co/360x200/0D2461/white?text=Mavuno+50kg')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="page-num active">1</div>
+          <div class="page-num">2</div>
+          <div class="page-num">3</div>
+          <div class="page-num"><i class="fas fa-chevron-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <h4>Tulin Agrovet</h4>
+        <p>Your trusted agricultural partner in Eldoret and the North Rift Region. Quality products, expert advice, and great prices since 2009.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/254714443999"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Products</h4>
+        <ul class="footer-links">
+          <li><a href="shop.html?cat=seeds">Seeds</a></li>
+          <li><a href="shop.html?cat=fertilizers">Fertilizers</a></li>
+          <li><a href="shop.html?cat=pesticides">Pesticides & Herbicides</a></li>
+          <li><a href="shop.html?cat=vet">Veterinary Drugs</a></li>
+          <li><a href="shop.html?cat=equipment">Farm Equipment</a></li>
+          <li><a href="shop.html?cat=feed">Animal Feed</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li><i class="fas fa-map-marker-alt"></i><span>Cherangani store along C48, Eldoret<br>Uasin Gishu County, Kenya</span></li>
+          <li><i class="fas fa-phone-alt"></i><span>+254 714 443 999</span></li>
+          <li><i class="fas fa-envelope"></i><span>info@tulinagrovet.co.ke</span></li>
+          <li><i class="fas fa-clock"></i><span>Mon–Sat: 7:30 AM – 6:00 PM</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2026 Tulin Agrovet. All Rights Reserved. | Cherangani store along C48, Eldoret, Kenya</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254714443999?text=Hello%20Tulin%20Agrovet!" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<div class="scroll-top"><i class="fas fa-chevron-up"></i></div>
+
+<script src="script.js"></script>
+</body>
+</html>

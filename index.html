@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tulin Agrovet - Your Trusted Agricultural Partner | Eldoret, Kenya</title>
+  <meta name="description" content="Tulin Agrovet - Premium seeds, fertilizers, pesticides, veterinary supplies and farm inputs in Eldoret, Kenya. Quality products, expert advice.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="tel:+254714443999"><i class="fas fa-phone-alt"></i> +254 714 443 999</a>
+      <a href="mailto:info@tulinagrovet.co.ke"><i class="fas fa-envelope"></i> info@tulinagrovet.co.ke</a>
+      <a href="#"><i class="fas fa-clock"></i> Mon–Sat: 7:30 AM – 6:00 PM</a>
+    </div>
+    <div class="top-bar-right">
+      <span>Follow us:</span>
+      <div class="social-links">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/254714443999" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Site Header (header + nav stay pinned together) -->
+<div class="site-header">
+<header class="main-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+        <div class="logo-text">
+          <span class="name">Tulin Agrovet</span>
+          <span class="tagline">Your Trusted Agricultural Partner</span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <form class="search-form" onsubmit="return false;">
+          <input type="text" placeholder="Search products, seeds, fertilizers...">
+          <select>
+            <option>All Categories</option>
+            <option>Seeds</option>
+            <option>Fertilizers</option>
+            <option>Pesticides</option>
+            <option>Vet Drugs</option>
+            <option>Equipment</option>
+            <option>Animal Feed</option>
+          </select>
+          <button type="button"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <div class="header-actions">
+        <a href="tel:+254714443999" class="header-action-btn">
+          <i class="fas fa-phone-alt"></i>
+          <span>Call Us</span>
+        </a>
+        <a href="cart.html" class="header-action-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+
+      <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="shop.html" class="nav-link"><i class="fas fa-store"></i> Shop <i class="fas fa-chevron-down" style="font-size:0.65rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="shop.html?cat=seeds"><i class="fas fa-leaf"></i> Seeds</a></li>
+            <li><a href="shop.html?cat=fertilizers"><i class="fas fa-flask"></i> Fertilizers</a></li>
+            <li><a href="shop.html?cat=pesticides"><i class="fas fa-bug"></i> Pesticides & Herbicides</a></li>
+            <li><a href="shop.html?cat=vet"><i class="fas fa-syringe"></i> Veterinary Drugs</a></li>
+            <li><a href="shop.html?cat=equipment"><i class="fas fa-tools"></i> Farm Equipment</a></li>
+            <li><a href="shop.html?cat=feed"><i class="fas fa-drumstick-bite"></i> Animal Feed</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About Us</a>
+        </li>
+        <li class="nav-item">
+          <a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+        </li>
+        <li class="nav-item">
+          <a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart</a>
+        </li>
+      </ul>
+      <div class="nav-hotline">
+        <i class="fas fa-headset"></i>
+        <span>Hotline: <strong>+254 714 443 999</strong></span>
+      </div>
+    </div>
+  </div>
+</nav>
+</div><!-- /.site-header -->
+
+<!-- Hero Slider -->
+<section class="hero-section">
+  <div class="slider-wrapper">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <div class="slide-bg slide-1-bg"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <span class="slide-badge"><i class="fas fa-star"></i> Built for Kenyan Farmers</span>
+          <h1>Quality Farm Inputs & <span>Veterinary Supplies</span> Delivered to Your Farm</h1>
+          <p>Certified seeds, fertilizers, crop protection and livestock health products with expert agronomy and veterinary support across the North Rift.</p>
+          <form class="hero-search" onsubmit="event.preventDefault(); window.location.href='shop.html?q=' + encodeURIComponent(this.querySelector('input').value);">
+            <i class="fas fa-search"></i>
+            <input type="search" name="q" placeholder="Search seeds, feeds, vaccines, fertilizers..." required>
+            <button type="submit">Search</button>
+          </form>
+          <div class="slide-btns">
+            <a href="shop.html" class="btn btn-secondary"><i class="fas fa-store"></i> Shop All Inputs</a>
+            <a href="https://wa.me/254714443999" class="btn btn-outline-white" target="_blank"><i class="fab fa-whatsapp"></i> Ask an Expert</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="slide-bg slide-2-bg"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <span class="slide-badge"><i class="fas fa-shield-alt"></i> Crop Protection</span>
+          <h1>Protect Your Crops with <span>Proven Pesticides</span></h1>
+          <p>Wide range of herbicides, fungicides and insecticides to keep your crops healthy and pest-free. Expert agronomist advice available in-store.</p>
+          <div class="slide-btns">
+            <a href="shop.html?cat=pesticides" class="btn btn-secondary"><i class="fas fa-bug"></i> Shop Pesticides</a>
+            <a href="contact.html" class="btn btn-outline-white"><i class="fas fa-comments"></i> Get Advice</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="slide-bg slide-3-bg"></div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <span class="slide-badge"><i class="fas fa-heartbeat"></i> Healthy Animals</span>
+          <h1>Complete <span>Veterinary Supplies</span> & Animal Care</h1>
+          <p>Quality vet drugs, vaccines and animal feeds for healthy, productive livestock. Serving dairy farmers, poultry farmers and all animal keepers.</p>
+          <div class="slide-btns">
+            <a href="shop.html?cat=vet" class="btn btn-secondary"><i class="fas fa-syringe"></i> Shop Vet Products</a>
+            <a href="about.html" class="btn btn-outline-white"><i class="fas fa-info-circle"></i> About Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="slider-arrow prev"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-arrow next"><i class="fas fa-chevron-right"></i></button>
+    <div class="slider-controls">
+      <div class="slider-dot active"></div>
+      <div class="slider-dot"></div>
+      <div class="slider-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Stats -->
+<div class="quick-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="number">500+</div>
+        <div class="label">Products In Stock</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">10K+</div>
+        <div class="label">Happy Farmers</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">15+</div>
+        <div class="label">Years of Service</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">100%</div>
+        <div class="label">Genuine Products</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Trust Badges -->
+<section class="trust-badges">
+  <div class="container">
+    <div class="trust-grid">
+      <div><i class="fas fa-certificate"></i><span><strong>Genuine & Certified</strong><small>KEBS / PCPB approved</small></span></div>
+      <div><i class="fas fa-user-graduate"></i><span><strong>Expert Advice</strong><small>Agronomist & vet support</small></span></div>
+      <div><i class="fas fa-truck-fast"></i><span><strong>North Rift Delivery</strong><small>Cherangani, Kitale & Eldoret</small></span></div>
+      <div><i class="fas fa-mobile-screen-button"></i><span><strong>Secure Payments</strong><small>M-Pesa & Airtel Money</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Shop by Category</h2>
+      <p>Find exactly what your farm needs from our wide selection of agricultural products</p>
+    </div>
+    <div class="categories-grid">
+      <a href="shop.html?cat=seeds" class="category-card">
+        <div class="category-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Certified Seeds</h3>
+        <span>Maize, vegetables & pasture</span>
+      </a>
+      <a href="shop.html?cat=fertilizers" class="category-card">
+        <div class="category-icon"><i class="fas fa-flask"></i></div>
+        <h3>Fertilizers & Soil Enhancers</h3>
+        <span>Planting, top-dressing & foliar</span>
+      </a>
+      <a href="shop.html?cat=pesticides" class="category-card">
+        <div class="category-icon"><i class="fas fa-bug"></i></div>
+        <h3>Crop Protection</h3>
+        <span>Herbicides, fungicides & pesticides</span>
+      </a>
+      <a href="shop.html?cat=vet" class="category-card">
+        <div class="category-icon"><i class="fas fa-syringe"></i></div>
+        <h3>Veterinary Medicines</h3>
+        <span>Vaccines, antibiotics & dewormers</span>
+      </a>
+      <a href="shop.html?cat=equipment" class="category-card">
+        <div class="category-icon"><i class="fas fa-tools"></i></div>
+        <h3>Farm Equipment</h3>
+        <span>Sprayers, irrigation & dairy tools</span>
+      </a>
+      <a href="shop.html?cat=feed" class="category-card">
+        <div class="category-icon"><i class="fas fa-drumstick-bite"></i></div>
+        <h3>Feeds & Supplements</h3>
+        <span>Dairy, poultry & mineral licks</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section style="padding:70px 0; background:white;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Featured Products</h2>
+      <p>Handpicked best-selling agricultural inputs trusted by our customers</p>
+    </div>
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card" data-category="Seeds" data-price="680" data-name="DH04 Hybrid Maize Seeds">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/0D2461/white?text=DH04+Maize+Seeds" alt="DH04 Hybrid Maize Seeds">
+          <div class="product-badges"><span class="badge badge-hot">Best Seller</span></div>
+          <div class="product-actions">
+            <a href="product-detail.html?id=1" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Seeds</div>
+          <div class="product-name"><a href="product-detail.html?id=1">DH04 Hybrid Maize Seeds 2kg</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+            <span class="rating-count">(128)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-current">KES 680</span>
+            <span class="price-old">KES 750</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('p1','DH04 Hybrid Maize Seeds 2kg',680,'Seeds','https://placehold.co/400x220/0D2461/white?text=DH04+Maize+Seeds')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-category="Fertilizers" data-price="3800" data-name="DAP Fertilizer 50kg">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/1A3B7D/white?text=DAP+Fertilizer+50kg" alt="DAP Fertilizer">
+          <div class="product-badges"><span class="badge badge-new">New</span></div>
+          <div class="product-actions">
+            <a href="product-detail.html?id=2" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Fertilizers</div>
+          <div class="product-name"><a href="product-detail.html?id=2">DAP Fertilizer 50kg</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+            <span class="rating-count">(94)</span>
+          </div>
+          <div class="product-price"><span class="price-current">KES 3,800</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart('p2','DAP Fertilizer 50kg',3800,'Fertilizers','https://placehold.co/400x220/1A3B7D/white?text=DAP+Fertilizer+50kg')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-category="Pesticides" data-price="1200" data-name="Roundup Herbicide 1L">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/071440/white?text=Roundup+Herbicide+1L" alt="Roundup Herbicide">
+          <div class="product-badges"><span class="badge badge-sale">Sale</span></div>
+          <div class="product-actions">
+            <a href="product-detail.html?id=3" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Pesticides</div>
+          <div class="product-name"><a href="product-detail.html?id=3">Roundup Herbicide 1L</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+            <span class="rating-count">(76)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-current">KES 1,200</span>
+            <span class="price-old">KES 1,450</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('p3','Roundup Herbicide 1L',1200,'Pesticides','https://placehold.co/400x220/071440/white?text=Roundup+Herbicide+1L')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-category="Vet Drugs" data-price="450" data-name="Oxytetracycline 100ml">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/2E86C1/white?text=Oxytetracycline+100ml" alt="Oxytetracycline">
+          <div class="product-actions">
+            <a href="product-detail.html?id=4" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Veterinary Drugs</div>
+          <div class="product-name"><a href="product-detail.html?id=4">Oxytetracycline Injection 100ml</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+            <span class="rating-count">(55)</span>
+          </div>
+          <div class="product-price"><span class="price-current">KES 450</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart('p4','Oxytetracycline Injection 100ml',450,'Vet Drugs','https://placehold.co/400x220/2E86C1/white?text=Oxytetracycline+100ml')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-category="Seeds" data-price="850" data-name="Rio Grande Tomato Seeds 10g">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/0D2461/white?text=Tomato+Seeds+10g" alt="Tomato Seeds">
+          <div class="product-badges"><span class="badge badge-hot">Popular</span></div>
+          <div class="product-actions">
+            <a href="product-detail.html?id=5" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Seeds</div>
+          <div class="product-name"><a href="product-detail.html?id=5">Rio Grande Tomato Seeds 10g</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+            <span class="rating-count">(103)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-current">KES 850</span>
+            <span class="price-old">KES 950</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('p5','Rio Grande Tomato Seeds 10g',850,'Seeds','https://placehold.co/400x220/0D2461/white?text=Tomato+Seeds+10g')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-category="Equipment" data-price="2800" data-name="15L Knapsack Sprayer">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/1A3B7D/white?text=15L+Knapsack+Sprayer" alt="Knapsack Sprayer">
+          <div class="product-actions">
+            <a href="product-detail.html?id=6" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Equipment</div>
+          <div class="product-name"><a href="product-detail.html?id=6">15L Knapsack Sprayer</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+            <span class="rating-count">(47)</span>
+          </div>
+          <div class="product-price"><span class="price-current">KES 2,800</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart('p6','15L Knapsack Sprayer',2800,'Equipment','https://placehold.co/400x220/1A3B7D/white?text=15L+Knapsack+Sprayer')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card" data-category="Fertilizers" data-price="2500" data-name="CAN Fertilizer 50kg">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/071440/white?text=CAN+Fertilizer+50kg" alt="CAN Fertilizer">
+          <div class="product-badges"><span class="badge badge-sale">-12%</span></div>
+          <div class="product-actions">
+            <a href="product-detail.html?id=7" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Fertilizers</div>
+          <div class="product-name"><a href="product-detail.html?id=7">CAN Fertilizer 50kg</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+            <span class="rating-count">(82)</span>
+          </div>
+          <div class="product-price">
+            <span class="price-current">KES 2,500</span>
+            <span class="price-old">KES 2,850</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('p7','CAN Fertilizer 50kg',2500,'Fertilizers','https://placehold.co/400x220/071440/white?text=CAN+Fertilizer+50kg')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card" data-category="Animal Feed" data-price="3200" data-name="Broiler Starter Mash 70kg">
+        <div class="product-img-wrap">
+          <img src="https://placehold.co/400x220/2E86C1/white?text=Broiler+Starter+Mash+70kg" alt="Broiler Starter Mash">
+          <div class="product-badges"><span class="badge badge-new">In Stock</span></div>
+          <div class="product-actions">
+            <a href="product-detail.html?id=8" class="action-btn" title="View Details"><i class="fas fa-eye"></i></a>
+            <span class="action-btn" title="Wishlist"><i class="fas fa-heart"></i></span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Animal Feed</div>
+          <div class="product-name"><a href="product-detail.html?id=8">Broiler Starter Mash 70kg</a></div>
+          <div class="product-rating">
+            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+            <span class="rating-count">(61)</span>
+          </div>
+          <div class="product-price"><span class="price-current">KES 3,200</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart('p8','Broiler Starter Mash 70kg',3200,'Animal Feed','https://placehold.co/400x220/2E86C1/white?text=Broiler+Starter+Mash+70kg')">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="shop.html" class="btn btn-primary"><i class="fas fa-store"></i> View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- Promo Banners -->
+<section class="promo-section">
+  <div class="container">
+    <div class="promo-grid">
+      <div class="promo-card promo-card-1">
+        <div class="promo-content">
+          <h3>Free Delivery on Orders Over KES 5,000</h3>
+          <p>We deliver to Eldoret, Kitale, Kapsabet, Iten and surrounding areas. Order today!</p>
+          <a href="shop.html" class="btn btn-white"><i class="fas fa-truck"></i> Shop Now</a>
+        </div>
+        <div class="promo-bg-icon"><i class="fas fa-truck"></i></div>
+      </div>
+      <div class="promo-card promo-card-2">
+        <div class="promo-content">
+          <h3>Expert Agronomist Advice — Free!</h3>
+          <p>Visit our store or call us for free advice on crop management, soil health and animal care.</p>
+          <a href="contact.html" class="btn btn-white"><i class="fas fa-comments"></i> Contact Us</a>
+        </div>
+        <div class="promo-bg-icon"><i class="fas fa-user-graduate"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-home-section">
+  <div class="container">
+    <div class="about-home-grid">
+      <div class="about-home-img">
+        <img src="https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&w=900&q=85" alt="Farmer inspecting crops in the North Rift" style="width:100%;height:420px;object-fit:cover;border-radius:var(--radius-lg);">
+        <div class="about-img-badge">
+          <span class="years">15+</span>
+          <span class="label">Years of Service</span>
+        </div>
+      </div>
+      <div class="about-home-content">
+        <div class="pre-title">About Tulin Agrovet</div>
+        <h2>Your Trusted Farm Partner in the North Rift Region</h2>
+        <p>Tulin Agrovet has been serving farmers in Eldoret and across the North Rift region for over 15 years. We are committed to providing quality agricultural inputs, veterinary products, and expert agronomic advice.</p>
+        <p>Our knowledgeable team of agronomists and veterinarians is always ready to guide you on the best products for your crops and animals, ensuring maximum productivity and profitability.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Certified Products</h4>
+              <p>All products are KEBS & PCPB certified</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Expert Staff</h4>
+              <p>Qualified agronomists & veterinarians</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Best Prices</h4>
+              <p>Competitive pricing across all products</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Fast Delivery</h4>
+              <p>Delivery to major towns in the region</p>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Learn More About Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>What Our Customers Say</h2>
+      <p>Hear from farmers across the North Rift who trust Tulin Agrovet</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"I have been buying my seeds and fertilizers from Tulin Agrovet for over 8 years. Their DH04 maize seeds are outstanding — my yields have doubled since I started using them. The staff is very knowledgeable and always helpful."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><i class="fas fa-user"></i></div>
+          <div class="author-info">
+            <h4>John Kipchoge</h4>
+            <span>Maize Farmer, Eldoret</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Tulin Agrovet is my go-to agrovet. Their veterinary drugs are genuine and affordable. My dairy cows are healthier than ever thanks to the advice I get from their veterinary team. Highly recommended!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><i class="fas fa-user"></i></div>
+          <div class="author-info">
+            <h4>Mary Cherono</h4>
+            <span>Dairy Farmer, Kapsabet</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <p class="testimonial-text">"I ordered tomato seeds and pesticides from Tulin Agrovet. The delivery was fast and the products were exactly what I needed. Their prices are the best in Eldoret. I'll keep buying from them!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><i class="fas fa-user"></i></div>
+          <div class="author-info">
+            <h4>Peter Kosgei</h4>
+            <span>Horticulture Farmer, Turbo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section style="padding:70px 0;background:white;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Farmer's Advisory</h2>
+      <p>Practical seasonal guides for stronger crops and healthier livestock</p>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testimonial-card">
+        <div class="pre-title">Seasonal Planting</div>
+        <h3 style="color:var(--primary);margin:8px 0;">Choosing the Right Maize Seed for the North Rift</h3>
+        <p class="testimonial-text">Match seed maturity, altitude and disease resistance to your farm, then prepare soil early and use planting fertilizer correctly.</p>
+        <a href="https://wa.me/254714443999?text=Please%20advise%20me%20on%20maize%20seed%20selection" class="btn btn-outline" target="_blank">Ask an Agronomist</a>
+      </article>
+      <article class="testimonial-card">
+        <div class="pre-title">Crop Protection</div>
+        <h3 style="color:var(--primary);margin:8px 0;">Safe Herbicide and Pesticide Use</h3>
+        <p class="testimonial-text">Identify the pest first, read the label, use approved products and wear protective clothing. Never mix chemicals unless the label allows it.</p>
+        <a href="shop.html?cat=pesticides" class="btn btn-outline">Browse Crop Protection</a>
+      </article>
+      <article class="testimonial-card">
+        <div class="pre-title">Livestock Health</div>
+        <h3 style="color:var(--primary);margin:8px 0;">Building a Preventive Vet Routine</h3>
+        <p class="testimonial-text">Plan vaccinations, deworming, tick control and mineral supplementation with a qualified veterinarian for your animal type and location.</p>
+        <a href="shop.html?cat=vet" class="btn btn-outline">Browse Vet Supplies</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-section">
+  <div class="container">
+    <h2><i class="fas fa-envelope-open-text"></i> Stay Updated</h2>
+    <p>Subscribe to our newsletter for farming tips, new product alerts, and exclusive offers</p>
+    <form class="newsletter-form">
+      <input type="email" placeholder="Enter your email address...">
+      <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <h4>Tulin Agrovet</h4>
+        <p>Your trusted agricultural partner in Eldoret and the North Rift Region. We provide quality seeds, fertilizers, pesticides, veterinary supplies, and expert agronomic advice to help you farm better.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/254714443999"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Products</h4>
+        <ul class="footer-links">
+          <li><a href="shop.html?cat=seeds">Seeds</a></li>
+          <li><a href="shop.html?cat=fertilizers">Fertilizers</a></li>
+          <li><a href="shop.html?cat=pesticides">Pesticides & Herbicides</a></li>
+          <li><a href="shop.html?cat=vet">Veterinary Drugs</a></li>
+          <li><a href="shop.html?cat=equipment">Farm Equipment</a></li>
+          <li><a href="shop.html?cat=feed">Animal Feed</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li><i class="fas fa-map-marker-alt"></i><span>Cherangani store along C48, Eldoret<br>Uasin Gishu County, Kenya</span></li>
+          <li><i class="fas fa-phone-alt"></i><span>+254 714 443 999<br>+254 721 456 789</span></li>
+          <li><i class="fas fa-envelope"></i><span>info@tulinagrovet.co.ke<br>orders@tulinagrovet.co.ke</span></li>
+          <li><i class="fas fa-clock"></i><span>Mon–Sat: 7:30 AM – 6:00 PM<br>Sunday: 9:00 AM – 1:00 PM</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2026 Tulin Agrovet. All Rights Reserved. | Cherangani store along C48, Eldoret, Kenya | <a href="tel:+254714443999">+254 714 443 999</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/254714443999?text=Hello%20Tulin%20Agrovet!%20I%20need%20help%20with..." class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scroll Top -->
+<div class="scroll-top" title="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

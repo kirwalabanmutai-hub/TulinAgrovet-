@@ -837,6 +837,14 @@ select {
   box-shadow:    0 2px 10px rgba(0, 0, 0, 0.05);
   border:        2px solid transparent;
   color:         var(--text-dark);
+  overflow:      hidden;
+}
+
+.category-card-img {
+  width:  calc(100% + 28px);
+  height: 110px;
+  margin: -26px -14px 18px;
+  object-fit: cover;
 }
 
 .category-card:hover {

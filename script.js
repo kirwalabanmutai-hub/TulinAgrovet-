@@ -2,6 +2,27 @@
    TULIN AGROVET - JAVASCRIPT
    ======================================== */
 
+const productImageById = {
+  p1: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+  p2: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=85',
+  p3: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=85',
+  p4: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=85',
+  p5: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=85',
+  p6: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=85',
+  p7: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=85',
+  p8: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=85',
+  p9: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+  p10: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=85',
+  p11: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=85',
+  p12: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=85',
+  p13: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=85',
+  p14: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=85',
+  p15: 'https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?auto=format&fit=crop&w=900&q=85',
+  p16: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=85',
+  p17: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=85',
+  p18: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=85'
+};
+
 /* ---- Cart State ---- */
 let cart = [];
 try {
@@ -14,7 +35,7 @@ try {
         name: String(item.name || 'Product'),
         price: Number(item.price) || 0,
         category: String(item.category || ''),
-        img: String(item.img || ''),
+        img: productImageById[String(item.id)] || String(item.img || ''),
         qty: Math.max(1, parseInt(item.qty, 10) || 1)
       }));
   }
@@ -35,6 +56,7 @@ function updateCartCount() {
 }
 
 function addToCart(id, name, price, category, img) {
+  img = productImageById[id] || img;
   const existing = cart.find(i => i.id === id);
   if (existing) {
     existing.qty += 1;
@@ -336,6 +358,29 @@ function initSort() {
   });
 }
 
+/* ---- Product Images ---- */
+function initProductImages() {
+  document.querySelectorAll('.product-card').forEach(card => {
+    const detailLink = card.querySelector('a[href*="product-detail.html"]');
+    let id = '';
+    if (detailLink) {
+      id = new URL(detailLink.href, window.location.href).searchParams.get('id') || '';
+      if (!id.startsWith('p')) id = `p${id}`;
+    }
+    if (!productImageById[id]) {
+      const addButton = card.querySelector('[onclick*="addToCart"]');
+      const match = addButton?.getAttribute('onclick')?.match(/addToCart\('(p\d+)'/);
+      if (match) id = match[1];
+    }
+    const image = card.querySelector('.product-img-wrap img');
+    if (image && productImageById[id]) {
+      image.src = productImageById[id];
+      image.loading = 'lazy';
+      image.decoding = 'async';
+    }
+  });
+}
+
 /* ---- Header Search ---- */
 function initSearch() {
   document.querySelectorAll('.search-form').forEach(form => {
@@ -543,6 +588,7 @@ function initProductDetail() {
   const requestedId = new URLSearchParams(window.location.search).get('id');
   const product = products[requestedId] || products[1];
   const [id, name, price, category, subcategory, description, sku, packageSize, usage, imageUrl] = product;
+  const productImage = productImageById[id] || imageUrl;
   const nameEl = document.querySelector('.product-detail-info h1');
   const categoryEl = document.querySelector('.product-detail-info .product-category');
   const priceEl = document.querySelector('.detail-price .current');
@@ -574,11 +620,11 @@ function initProductDetail() {
     inquiryLink.href = `https://wa.me/254714443999?text=${encodeURIComponent(`Hello Tulin Agrovet! I have a question about ${name} (${price.toLocaleString()} KES). Please advise me.`)}`;
   }
   if (mainImage) {
-    mainImage.src = imageUrl;
+    mainImage.src = productImage;
     mainImage.alt = name;
   }
   document.querySelectorAll('.gallery-thumb img').forEach((thumb, index) => {
-    thumb.src = imageUrl.replace('w=900', `w=${720 + index * 40}`);
+    thumb.src = productImage.replace('w=900', `w=${720 + index * 40}`);
     thumb.alt = `${name} - view ${index + 1}`;
   });
   const tabDescription = document.getElementById('tab-description');
@@ -598,6 +644,7 @@ function initProductDetail() {
 /* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
+  initProductImages();
   initSlider();
   initStickyHeader();
   initMobileMenu();

@@ -233,20 +233,25 @@ select {
   color:      rgba(255, 255, 255, 0.85);
   padding:    8px 0;
   font-size:  0.82rem;
+  position:   relative;
+  z-index:    1001;
 }
 
 .top-bar .container {
   display:     flex;
   align-items: center;
   justify-content: space-between;
-  gap:         16px;
-  flex-wrap:   wrap;
+  gap:         12px;
+  flex-wrap:   nowrap;
+  min-width:   0;
 }
 
 .top-bar-left {
   display:     flex;
   align-items: center;
   gap:         20px;
+  min-width:   0;
+  white-space: nowrap;
 }
 
 .top-bar-left a {
@@ -264,6 +269,87 @@ select {
   display:     flex;
   align-items: center;
   gap:         16px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.top-bar-menu-toggle {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           34px;
+  height:          34px;
+  border-radius:   var(--radius);
+  background:      rgba(255, 255, 255, 0.1);
+  color:           var(--white);
+  font-size:       1rem;
+}
+
+.top-bar-menu-toggle:hover {
+  background: var(--secondary);
+}
+
+.top-bar .top-bar-menu-panel {
+  display:       none;
+  position:      absolute;
+  top:           100%;
+  right:         20px;
+  z-index:       1002;
+  width:         min(440px, calc(100vw - 40px));
+  max-height:    calc(100vh - 60px);
+  overflow-y:    auto;
+  padding:       18px 20px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background:    var(--primary);
+  box-shadow:    0 12px 28px rgba(0, 0, 0, 0.22);
+  color:         var(--white);
+}
+
+.top-bar.menu-open .top-bar-menu-panel {
+  display: grid;
+  gap:     16px;
+}
+
+.top-bar .top-bar-menu-panel .top-bar-left {
+  flex-direction: column;
+  align-items:    flex-start;
+  gap:            8px;
+  white-space:    normal;
+}
+
+.top-bar .top-bar-menu-panel .top-bar-left a,
+.top-bar .top-bar-menu-panel .top-bar-right,
+.top-bar .top-bar-menu-panel .top-bar-right a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.top-bar .top-bar-menu-panel .top-bar-right {
+  justify-content: space-between;
+  gap:             10px;
+}
+
+.top-bar .top-bar-menu-panel .header-search {
+  display:   block;
+  max-width: none;
+}
+
+.top-bar .top-bar-menu-panel .mobile-menu-header-details {
+  display: grid;
+  gap:     14px;
+}
+
+.top-bar .top-bar-menu-panel .header-actions {
+  justify-content: flex-start;
+  gap:              28px;
+  margin-left:      0;
+}
+
+.top-bar .top-bar-menu-panel .header-action-btn {
+  color: var(--white);
+}
+
+.top-bar .top-bar-menu-panel .header-action-btn:hover {
+  color: var(--secondary);
 }
 
 .social-links {
@@ -288,6 +374,10 @@ select {
   color:      white;
 }
 
+.mobile-menu-details {
+  display: none;
+}
+
 
 /* =============================================================
    8. STICKY SITE HEADER (header + nav wrapper)
@@ -302,31 +392,9 @@ select {
   transition: var(--transition);
 }
 
-/* Stronger shadow + slightly compressed on scroll */
+/* Stronger shadow on scroll without changing the sticky header's dimensions */
 .site-header.scrolled {
   box-shadow: 0 4px 28px rgba(13, 36, 97, 0.18);
-}
-
-.site-header.scrolled .header-inner {
-  padding: 8px 0;
-}
-
-/* Shrink logo icon slightly on scroll */
-.site-header.scrolled .logo-icon {
-  width:     44px;
-  height:    44px;
-  font-size: 1.2rem;
-}
-
-/* Hide tagline when compact */
-.site-header.scrolled .logo-text .tagline {
-  display: none;
-}
-
-/* Compact nav links on scroll */
-.site-header.scrolled .nav-link {
-  padding-top:    10px;
-  padding-bottom: 10px;
 }
 
 /* ---- MAIN HEADER (inner card, no longer sticky on its own) ---- */
@@ -474,7 +542,7 @@ select {
 .menu-toggle {
   display:    none;
   background: none;
-  color:      white;
+  color:      var(--primary);
   font-size:  1.5rem;
   padding:    8px;
 }
@@ -2386,7 +2454,7 @@ select {
   .hero-search { max-width: 100%; }
   .hero-search button { padding: 10px 12px; }
   /* Hide desktop-only elements */
-  .top-bar-left { display: none; }
+  .top-bar { display: none; }
   .header-search { display: none; }
   .nav-hotline { display: none; }
 
@@ -2396,6 +2464,42 @@ select {
   .main-nav.open { display: block; }
   .nav-list { flex-direction: column; }
   .nav-link { padding: 12px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .mobile-menu-details {
+    display: grid;
+    gap: 16px;
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--white);
+  }
+  .mobile-menu-details .top-bar-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    white-space: normal;
+  }
+  .mobile-menu-details .top-bar-left a,
+  .mobile-menu-details .top-bar-right,
+  .mobile-menu-details .top-bar-right a {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .mobile-menu-details .top-bar-right { gap: 10px; }
+  .mobile-menu-details .top-bar-right > span { display: inline; }
+  .mobile-menu-header-details {
+    display: grid;
+    gap: 14px;
+  }
+  .mobile-menu-header-details .header-search {
+    display: block;
+    max-width: none;
+  }
+  .mobile-menu-header-details .header-actions {
+    justify-content: flex-start;
+    gap: 28px;
+    margin-left: 0;
+  }
+  .mobile-menu-header-details .header-action-btn { color: var(--white); }
+  .mobile-menu-header-details .header-action-btn:hover { color: var(--secondary); }
+  .main-nav:not(.open) .mobile-menu-details { display: none; }
 
   /* Mobile dropdown */
   .dropdown-menu {

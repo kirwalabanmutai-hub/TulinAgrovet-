@@ -230,6 +230,55 @@ function initMobileMenu() {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
   if (!toggle || !nav) return;
+  const topBarLeft = document.querySelector('.top-bar-left');
+  const topBarRight = document.querySelector('.top-bar-right');
+  const topBar = document.querySelector('.top-bar');
+  const headerSearch = document.querySelector('.header-search');
+  const headerActions = document.querySelector('.header-actions');
+
+  const details = document.createElement('div');
+  details.className = 'mobile-menu-details';
+
+  const contactDetails = document.createElement('div');
+  contactDetails.className = 'mobile-menu-contacts';
+  if (topBarLeft) contactDetails.append(topBarLeft.cloneNode(true));
+  if (topBarRight) contactDetails.append(topBarRight.cloneNode(true));
+
+  const headerDetails = document.createElement('div');
+  headerDetails.className = 'mobile-menu-header-details';
+  if (headerSearch) headerDetails.append(headerSearch.cloneNode(true));
+  if (headerActions) headerDetails.append(headerActions.cloneNode(true));
+
+  if (contactDetails.childElementCount) details.append(contactDetails);
+  if (headerDetails.childElementCount) details.append(headerDetails);
+  if (details.childElementCount) nav.prepend(details);
+
+  if (topBar && topBarRight && details.childElementCount) {
+    const desktopToggle = document.createElement('button');
+    desktopToggle.type = 'button';
+    desktopToggle.className = 'top-bar-menu-toggle';
+    desktopToggle.setAttribute('aria-controls', 'top-bar-menu-panel');
+    desktopToggle.setAttribute('aria-expanded', 'false');
+    desktopToggle.setAttribute('aria-label', 'Open contact and header menu');
+    desktopToggle.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+
+    const desktopPanel = details.cloneNode(true);
+    desktopPanel.id = 'top-bar-menu-panel';
+    desktopPanel.classList.add('top-bar-menu-panel');
+
+    topBarRight.append(desktopToggle);
+    topBar.append(desktopPanel);
+
+    desktopToggle.addEventListener('click', () => {
+      const open = topBar.classList.toggle('menu-open');
+      desktopToggle.setAttribute('aria-expanded', String(open));
+      desktopToggle.setAttribute('aria-label', open ? 'Close contact and header menu' : 'Open contact and header menu');
+      desktopToggle.innerHTML = `<i class="fas fa-${open ? 'times' : 'bars'}" aria-hidden="true"></i>`;
+    });
+  }
+
+  nav.id = nav.id || 'main-navigation';
+  toggle.setAttribute('aria-controls', nav.id);
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-label', 'Open navigation menu');
   toggle.addEventListener('click', () => {
